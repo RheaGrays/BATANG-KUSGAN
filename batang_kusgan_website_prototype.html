@@ -1,0 +1,605 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --text: var(--color-text-primary);
+    --text-muted: var(--color-text-secondary);
+    --bg: var(--color-background-primary);
+    --bg2: var(--color-background-secondary);
+    --border: var(--color-border-tertiary);
+    --radius: var(--border-radius-lg);
+  }
+
+  .bk-wrap { font-family: 'DM Sans', sans-serif; max-width: 680px; }
+
+  /* NAV */
+  .bk-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .bk-logo { display: flex; align-items: center; gap: 8px; }
+  .bk-logo-icon {
+    width: 32px; height: 32px; background: var(--green); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bk-logo-icon svg { width: 18px; height: 18px; fill: white; }
+  .bk-logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px; color: var(--text); }
+  .bk-logo-text span { color: var(--green); }
+  .bk-nav-links { display: flex; gap: 20px; }
+  .bk-nav-links a {
+    font-size: 12px; font-weight: 500; color: var(--text-muted);
+    text-decoration: none; cursor: pointer; transition: color 0.2s;
+  }
+  .bk-nav-links a:hover { color: var(--green); }
+  .bk-nav-cta {
+    background: var(--green); color: white; border: none;
+    padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+
+  /* SECTION NAV */
+  .bk-sections { display: flex; gap: 0; border-bottom: 0.5px solid var(--border); background: var(--bg2); }
+  .bk-sec-btn {
+    flex: 1; padding: 10px 6px; font-size: 11px; font-weight: 500;
+    color: var(--text-muted); border: none; background: transparent;
+    cursor: pointer; border-bottom: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .bk-sec-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* PAGES */
+  .bk-page { display: none; }
+  .bk-page.active { display: block; }
+
+  /* HERO */
+  .bk-hero {
+    background: var(--green-dark);
+    padding: 48px 24px 40px;
+    position: relative; overflow: hidden;
+  }
+  .bk-hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .bk-hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: 40px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .bk-hero-tag {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9); font-size: 11px; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.5px;
+  }
+  .bk-hero h1 {
+    font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900;
+    color: white; line-height: 1.15; margin-bottom: 16px;
+  }
+  .bk-hero h1 em { font-style: italic; color: #9FE1CB; }
+  .bk-hero p { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.7; max-width: 480px; margin-bottom: 28px; }
+  .bk-hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .bk-btn-primary {
+    background: white; color: var(--green-dark); padding: 11px 22px;
+    border-radius: 8px; font-size: 13px; font-weight: 500; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .bk-btn-outline {
+    background: transparent; color: white; padding: 11px 22px;
+    border-radius: 8px; font-size: 13px; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.4); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .bk-pillars {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    padding: 20px 24px; background: var(--green);
+  }
+  .bk-pillar {
+    background: rgba(255,255,255,0.12); border-radius: 8px;
+    padding: 12px 10px; text-align: center;
+  }
+  .bk-pillar-icon { font-size: 20px; margin-bottom: 4px; }
+  .bk-pillar-name { color: white; font-size: 11px; font-weight: 500; }
+  .bk-pillar-tag { color: rgba(255,255,255,0.7); font-size: 10px; }
+
+  /* HOW IT WORKS */
+  .bk-section { padding: 28px 24px; }
+  .bk-section-title {
+    font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .bk-section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+
+  .bk-flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 24px; }
+  .bk-flow-step {
+    flex: 1; background: var(--bg2); border-radius: 0;
+    padding: 16px 12px; text-align: center; position: relative;
+    border: 0.5px solid var(--border);
+  }
+  .bk-flow-step:first-child { border-radius: 10px 0 0 10px; }
+  .bk-flow-step:last-child { border-radius: 0 10px 10px 0; }
+  .bk-flow-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--green);
+    color: white; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;
+  }
+  .bk-flow-label { font-size: 11px; font-weight: 500; color: var(--text); }
+  .bk-flow-arr {
+    display: flex; align-items: center; padding: 0 4px;
+    color: var(--green); font-size: 16px; font-weight: 500;
+  }
+
+  .bk-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .bk-path {
+    border-radius: var(--radius); padding: 18px;
+    border: 0.5px solid var(--border); background: var(--bg);
+  }
+  .bk-path-badge {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    padding: 3px 8px; border-radius: 20px; margin-bottom: 10px;
+  }
+  .bk-path-a .bk-path-badge { background: var(--green-light); color: var(--green-dark); }
+  .bk-path-b .bk-path-badge { background: var(--amber-light); color: #854F0B; }
+  .bk-path-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .bk-path-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  .bk-proof-bar {
+    background: var(--green-light); border-radius: var(--radius);
+    padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .bk-proof-icon {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--green);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .bk-proof-icon svg { width: 18px; height: 18px; fill: white; }
+  .bk-proof-text { font-size: 12px; color: var(--green-dark); line-height: 1.6; }
+  .bk-proof-text strong { font-weight: 500; }
+
+  /* REVENUE */
+  .bk-streams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .bk-stream {
+    border: 0.5px solid var(--border); border-radius: var(--radius);
+    padding: 16px; background: var(--bg);
+  }
+  .bk-stream-emoji { font-size: 20px; margin-bottom: 8px; display: block; }
+  .bk-stream-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .bk-stream-amount { font-size: 18px; font-weight: 500; color: var(--green); margin-bottom: 4px; }
+  .bk-stream-calc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+  .bk-total-bar {
+    background: var(--green-dark); border-radius: var(--radius);
+    padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .bk-total-label { color: rgba(255,255,255,0.7); font-size: 12px; }
+  .bk-total-amount { font-family: 'Playfair Display', serif; font-size: 28px; color: white; }
+  .bk-total-sub { color: rgba(255,255,255,0.6); font-size: 11px; }
+
+  .bk-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bk-split-card {
+    border-radius: var(--radius); padding: 16px;
+    text-align: center;
+  }
+  .bk-split-card.families { background: var(--green-light); }
+  .bk-split-card.ops { background: var(--amber-light); }
+  .bk-split-pct { font-size: 32px; font-weight: 500; margin-bottom: 4px; }
+  .bk-split-card.families .bk-split-pct { color: var(--green-dark); }
+  .bk-split-card.ops .bk-split-pct { color: #854F0B; }
+  .bk-split-label { font-size: 12px; }
+  .bk-split-card.families .bk-split-label { color: var(--green-dark); }
+  .bk-split-card.ops .bk-split-label { color: #854F0B; }
+
+  /* FINANCES */
+  .bk-costs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .bk-cost-card { background: var(--bg2); border-radius: var(--radius); padding: 16px; }
+  .bk-cost-card-title { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .bk-cost-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 0.5px solid var(--border); }
+  .bk-cost-row:last-child { border-bottom: none; }
+  .bk-cost-item { font-size: 11px; color: var(--text-muted); }
+  .bk-cost-val { font-size: 11px; font-weight: 500; color: var(--text); }
+  .bk-cost-total { margin-top: 8px; display: flex; justify-content: space-between; }
+  .bk-cost-total-label { font-size: 12px; font-weight: 500; color: var(--text); }
+  .bk-cost-total-val { font-size: 14px; font-weight: 500; color: var(--coral); }
+
+  .bk-profit-hero {
+    background: var(--green-dark); border-radius: var(--radius);
+    padding: 24px; text-align: center; margin-bottom: 20px;
+  }
+  .bk-profit-eq { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 6px; }
+  .bk-profit-num { font-family: 'Playfair Display', serif; font-size: 36px; color: white; margin-bottom: 4px; }
+  .bk-profit-label { color: rgba(255,255,255,0.7); font-size: 12px; }
+  .bk-profit-margin {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    color: white; font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px; margin-top: 10px;
+  }
+
+  .bk-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .bk-metric { background: var(--bg2); border-radius: var(--border-radius-md); padding: 14px 12px; text-align: center; }
+  .bk-metric-val { font-size: 20px; font-weight: 500; color: var(--green); }
+  .bk-metric-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* GROWTH */
+  .bk-phases { position: relative; margin-bottom: 24px; }
+  .bk-phase {
+    display: flex; gap: 16px; padding: 16px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .bk-phase:last-child { border-bottom: none; }
+  .bk-phase-dot-wrap { display: flex; flex-direction: column; align-items: center; }
+  .bk-phase-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; flex-shrink: 0;
+  }
+  .bk-phase-line { width: 1px; background: var(--border); flex: 1; margin: 4px 0; min-height: 20px; }
+  .bk-phase-content { flex: 1; padding-top: 6px; }
+  .bk-phase-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .bk-phase-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .bk-phase-tag {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    border-radius: 20px; margin-top: 6px;
+  }
+
+  .bk-risks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .bk-risk {
+    border-radius: var(--border-radius-md); padding: 14px 16px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    border: 0.5px solid var(--border);
+  }
+  .bk-risk-label { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
+  .bk-risk-text { font-size: 12px; color: var(--text); line-height: 1.5; }
+  .bk-risk-mitigation { border-left: 2px solid var(--green); padding-left: 10px; }
+  .bk-risk-mit-label { font-size: 11px; font-weight: 500; color: var(--green-dark); margin-bottom: 4px; }
+  .bk-risk-mit-text { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  .bk-viability { display: flex; flex-direction: column; gap: 10px; }
+  .bk-point {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--bg2); border-radius: var(--border-radius-md); padding: 14px;
+  }
+  .bk-point-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--green); color: white; font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .bk-point-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+</style>
+
+<div class="bk-wrap">
+  <h2 class="sr-only">Batang Kusgan venture pitch website prototype</h2>
+
+  <!-- NAV -->
+  <nav class="bk-nav">
+    <div class="bk-logo">
+      <div class="bk-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <span class="bk-logo-text">Batang <span>Kusgan</span></span>
+    </div>
+    <div class="bk-nav-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('revenue')">Revenue</a>
+      <a onclick="showPage('finances')">Finances</a>
+      <a onclick="showPage('growth')">Growth</a>
+    </div>
+    <button class="bk-nav-cta" onclick="sendPrompt('Tell me more about how Batang Kusgan works')">Donate now ↗</button>
+  </nav>
+
+  <!-- SECTION TABS -->
+  <div class="bk-sections">
+    <button class="bk-sec-btn active" id="tab-home" onclick="showPage('home')">Overview</button>
+    <button class="bk-sec-btn" id="tab-revenue" onclick="showPage('revenue')">Revenue</button>
+    <button class="bk-sec-btn" id="tab-finances" onclick="showPage('finances')">Finances</button>
+    <button class="bk-sec-btn" id="tab-growth" onclick="showPage('growth')">Growth</button>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div class="bk-page active" id="page-home">
+    <div class="bk-hero">
+      <div class="bk-hero-tag">Wadhwani NEN · Cor Jesu College · 2025</div>
+      <h1>Every child deserves<br>a chance to be <em>strong.</em></h1>
+      <p>A web platform where communities post needs and donors fund them — converting online donations into real food, school supplies, medical aid, and livelihood support. No middlemen. Always with proof.</p>
+      <div class="bk-hero-btns">
+        <button class="bk-btn-primary" onclick="showPage('revenue')">See the business model</button>
+        <button class="bk-btn-outline" onclick="sendPrompt('How does Batang Kusgan ensure donations reach families directly?')">How it works ↗</button>
+      </div>
+    </div>
+    <div class="bk-pillars">
+      <div class="bk-pillar">
+        <div class="bk-pillar-icon">🍚</div>
+        <div class="bk-pillar-name">Pagkaon</div>
+        <div class="bk-pillar-tag">Food</div>
+      </div>
+      <div class="bk-pillar">
+        <div class="bk-pillar-icon">📚</div>
+        <div class="bk-pillar-name">Eskwela</div>
+        <div class="bk-pillar-tag">Education</div>
+      </div>
+      <div class="bk-pillar">
+        <div class="bk-pillar-icon">💊</div>
+        <div class="bk-pillar-name">Lawas</div>
+        <div class="bk-pillar-tag">Health</div>
+      </div>
+      <div class="bk-pillar">
+        <div class="bk-pillar-icon">👨‍👩‍👧</div>
+        <div class="bk-pillar-name">Pamilya</div>
+        <div class="bk-pillar-tag">Livelihood</div>
+      </div>
+    </div>
+
+    <div class="bk-section">
+      <p class="bk-section-title">How it works</p>
+      <p class="bk-section-sub">Two verified delivery paths — no barangay officials, always with proof</p>
+
+      <div class="bk-flow">
+        <div class="bk-flow-step">
+          <div class="bk-flow-num">1</div>
+          <div class="bk-flow-label">Community posts need</div>
+        </div>
+        <div class="bk-flow-arr">→</div>
+        <div class="bk-flow-step">
+          <div class="bk-flow-num">2</div>
+          <div class="bk-flow-label">Donor funds on platform</div>
+        </div>
+        <div class="bk-flow-arr">→</div>
+        <div class="bk-flow-step">
+          <div class="bk-flow-num">3</div>
+          <div class="bk-flow-label">Delivery with proof</div>
+        </div>
+      </div>
+
+      <div class="bk-paths">
+        <div class="bk-path bk-path-a">
+          <span class="bk-path-badge">Path A</span>
+          <div class="bk-path-title">Goods delivery</div>
+          <div class="bk-path-desc">We buy rice, supplies, or medicine directly from suppliers and deliver to families — no cash involved.</div>
+        </div>
+        <div class="bk-path bk-path-b">
+          <span class="bk-path-badge">Path B</span>
+          <div class="bk-path-title">GCash / Hand-delivery</div>
+          <div class="bk-path-desc">Cash sent directly to family via GCash or personal hand-delivery — never through barangay officials.</div>
+        </div>
+      </div>
+
+      <div class="bk-proof-bar">
+        <div class="bk-proof-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+        </div>
+        <div class="bk-proof-text"><strong>100% proof required.</strong> Every delivery is documented with a GCash screenshot or photo + signed receipt, uploaded directly to the platform — visible to all donors.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVENUE PAGE -->
+  <div class="bk-page" id="page-revenue">
+    <div class="bk-section">
+      <p class="bk-section-title">Revenue model</p>
+      <p class="bk-section-sub">Four streams — transaction fees alone cover all costs</p>
+
+      <div class="bk-streams">
+        <div class="bk-stream">
+          <span class="bk-stream-emoji">💳</span>
+          <div class="bk-stream-name">Transaction fees (5%)</div>
+          <div class="bk-stream-amount">₱5,000/mo</div>
+          <div class="bk-stream-calc">200 donations × ₱500 avg × 5%<br>Covers hosting, transpo, and operations</div>
+        </div>
+        <div class="bk-stream">
+          <span class="bk-stream-emoji">🤝</span>
+          <div class="bk-stream-name">Optional donor tips</div>
+          <div class="bk-stream-amount">₱3,000/mo</div>
+          <div class="bk-stream-calc">30% of donors tip ₱50 each<br>Donors who see proof photos give back</div>
+        </div>
+        <div class="bk-stream">
+          <span class="bk-stream-emoji">🏛️</span>
+          <div class="bk-stream-name">Premium LGU plans</div>
+          <div class="bk-stream-amount">₱10,000/mo</div>
+          <div class="bk-stream-calc">2 LGUs × ₱5,000/month<br>Advanced dashboards & analytics</div>
+        </div>
+        <div class="bk-stream">
+          <span class="bk-stream-emoji">🏢</span>
+          <div class="bk-stream-name">CSR sponsorships</div>
+          <div class="bk-stream-amount">₱15,000/mo</div>
+          <div class="bk-stream-calc">1 company × ₱15,000/month<br>Branded reports with verified impact photos</div>
+        </div>
+      </div>
+
+      <div class="bk-total-bar">
+        <div>
+          <div class="bk-total-label">Total estimated monthly revenue</div>
+          <div class="bk-total-sub">Scaling to ₱200K–500K at 2,000+ donations/month</div>
+        </div>
+        <div>
+          <div class="bk-total-amount">₱33,000</div>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px;">How every ₱1,000 donation is split</p>
+      <div class="bk-split">
+        <div class="bk-split-card families">
+          <div class="bk-split-pct">95%</div>
+          <div class="bk-split-label">Goes directly to families<br>— untouchable, no middlemen</div>
+        </div>
+        <div class="bk-split-card ops">
+          <div class="bk-split-pct">5%</div>
+          <div class="bk-split-label">Platform fee<br>— funds all operations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINANCES PAGE -->
+  <div class="bk-page" id="page-finances">
+    <div class="bk-section">
+      <p class="bk-section-title">Cost structure</p>
+      <p class="bk-section-sub">Lean, self-funded, profitable from day one</p>
+
+      <div class="bk-costs">
+        <div class="bk-cost-card">
+          <div class="bk-cost-card-title">Startup costs</div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Web development</span><span class="bk-cost-val" style="color:var(--green)">₱0</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Domain & hosting (1yr)</span><span class="bk-cost-val">₱5,000</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">SSL certificate</span><span class="bk-cost-val" style="color:var(--green)">₱0</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Payment gateway</span><span class="bk-cost-val">₱2,000</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Marketing materials</span><span class="bk-cost-val">₱3,000</span></div>
+          <div class="bk-cost-total"><span class="bk-cost-total-label">Total startup</span><span class="bk-cost-total-val">₱10,000</span></div>
+        </div>
+        <div class="bk-cost-card">
+          <div class="bk-cost-card-title">Monthly operations</div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Hosting & server</span><span class="bk-cost-val">₱500</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Payment processing</span><span class="bk-cost-val">₱1,500</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Marketing & social</span><span class="bk-cost-val">₱2,000</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">SMS/email</span><span class="bk-cost-val">₱500</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Maintenance</span><span class="bk-cost-val">₱1,500</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Barangay partners</span><span class="bk-cost-val">₱1,500</span></div>
+          <div class="bk-cost-row"><span class="bk-cost-item">Team logistics</span><span class="bk-cost-val">₱2,000</span></div>
+          <div class="bk-cost-total"><span class="bk-cost-total-label">Total monthly</span><span class="bk-cost-total-val">₱9,500</span></div>
+        </div>
+      </div>
+
+      <div class="bk-profit-hero">
+        <div class="bk-profit-eq">₱33,000 revenue − ₱9,500 costs</div>
+        <div class="bk-profit-num">₱23,500</div>
+        <div class="bk-profit-label">net profit per month</div>
+        <span class="bk-profit-margin">71% profit margin</span>
+      </div>
+
+      <div class="bk-metrics">
+        <div class="bk-metric">
+          <div class="bk-metric-val">Month 1</div>
+          <div class="bk-metric-label">Break-even point</div>
+        </div>
+        <div class="bk-metric">
+          <div class="bk-metric-val">₱10K</div>
+          <div class="bk-metric-label">Self-funded startup</div>
+        </div>
+        <div class="bk-metric">
+          <div class="bk-metric-val">884K</div>
+          <div class="bk-metric-label">Poor in Davao Region</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROWTH PAGE -->
+  <div class="bk-page" id="page-growth">
+    <div class="bk-section">
+      <p class="bk-section-title">Growth strategy</p>
+      <p class="bk-section-sub">From 5 barangays to 32 million children nationwide</p>
+
+      <div class="bk-phases">
+        <div class="bk-phase">
+          <div class="bk-phase-dot-wrap">
+            <div class="bk-phase-dot" style="background:var(--green-light);color:var(--green-dark)">1</div>
+            <div class="bk-phase-line"></div>
+          </div>
+          <div class="bk-phase-content">
+            <div class="bk-phase-title">Launch — Digos City</div>
+            <div class="bk-phase-desc">5 barangays. Build trust, prove the model, document every delivery with photos.</div>
+            <span class="bk-phase-tag" style="background:var(--green-light);color:var(--green-dark)">Now</span>
+          </div>
+        </div>
+        <div class="bk-phase">
+          <div class="bk-phase-dot-wrap">
+            <div class="bk-phase-dot" style="background:var(--amber-light);color:#854F0B">2</div>
+            <div class="bk-phase-line"></div>
+          </div>
+          <div class="bk-phase-content">
+            <div class="bk-phase-title">Expand to Davao del Sur</div>
+            <div class="bk-phase-desc">Scale to all municipalities. Onboard 2+ LGUs for premium plans. 6 months out.</div>
+            <span class="bk-phase-tag" style="background:var(--amber-light);color:#854F0B">6 months</span>
+          </div>
+        </div>
+        <div class="bk-phase">
+          <div class="bk-phase-dot-wrap">
+            <div class="bk-phase-dot" style="background:var(--coral-light);color:#993C1D">3</div>
+            <div class="bk-phase-line"></div>
+          </div>
+          <div class="bk-phase-content">
+            <div class="bk-phase-title">Scale to Davao Region</div>
+            <div class="bk-phase-desc">10+ LGUs. CSR sponsors. Revenue projected ₱200K–500K/month. Year 1 target.</div>
+            <span class="bk-phase-tag" style="background:var(--coral-light);color:#993C1D">Year 1</span>
+          </div>
+        </div>
+        <div class="bk-phase">
+          <div class="bk-phase-dot-wrap">
+            <div class="bk-phase-dot" style="background:var(--bg2);color:var(--text)">4</div>
+          </div>
+          <div class="bk-phase-content">
+            <div class="bk-phase-title">Expand across Mindanao</div>
+            <div class="bk-phase-desc">32 million children nationwide as the ultimate market. Platform already built — growth is near zero marginal cost.</div>
+            <span class="bk-phase-tag" style="background:var(--bg2);color:var(--text-muted);border:0.5px solid var(--border)">Year 2</span>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 12px;">Risk mitigation</p>
+      <div class="bk-risks">
+        <div class="bk-risk">
+          <div>
+            <div class="bk-risk-label">Risk</div>
+            <div class="bk-risk-text">Low initial adoption from communities</div>
+          </div>
+          <div class="bk-risk-mitigation">
+            <div class="bk-risk-mit-label">Mitigation</div>
+            <div class="bk-risk-mit-text">Free access for all communities + LGU partnerships that onboard many barangays at once</div>
+          </div>
+        </div>
+        <div class="bk-risk">
+          <div>
+            <div class="bk-risk-label">Risk</div>
+            <div class="bk-risk-text">Donor fatigue over time</div>
+          </div>
+          <div class="bk-risk-mitigation">
+            <div class="bk-risk-mit-label">Mitigation</div>
+            <div class="bk-risk-mit-text">Proof-of-delivery photos show donors exactly where money went — building long-term trust</div>
+          </div>
+        </div>
+        <div class="bk-risk">
+          <div>
+            <div class="bk-risk-label">Risk</div>
+            <div class="bk-risk-text">Payment processing issues</div>
+          </div>
+          <div class="bk-risk-mitigation">
+            <div class="bk-risk-mit-label">Mitigation</div>
+            <div class="bk-risk-mit-text">Multiple channels: GCash, PayMaya, and direct bank transfer — no single point of failure</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 12px;">Why financially viable</p>
+      <div class="bk-viability">
+        <div class="bk-point"><div class="bk-point-num">1</div><div class="bk-point-text">Near-zero startup cost — CompSci students build the platform themselves (₱0 dev cost)</div></div>
+        <div class="bk-point"><div class="bk-point-num">2</div><div class="bk-point-text">Revenue starts Day 1 — 5% transaction fee on every donation funds all operations from the first peso</div></div>
+        <div class="bk-point"><div class="bk-point-num">3</div><div class="bk-point-text">Zero corruption — goods delivered directly OR cash via GCash, never through middlemen</div></div>
+        <div class="bk-point"><div class="bk-point-num">4</div><div class="bk-point-text">Four revenue streams — transaction fees alone cover costs; tips, LGU plans & CSR are pure profit</div></div>
+        <div class="bk-point"><div class="bk-point-num">5</div><div class="bk-point-text">Massive addressable market — 884K poor in Davao Region, scalable to 32M children nationwide</div></div>
+        <div class="bk-point"><div class="bk-point-num">6</div><div class="bk-point-text">Low costs, high margins — ₱9,500/month costs vs ₱33K revenue = 71% profit margin</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.bk-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bk-sec-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
